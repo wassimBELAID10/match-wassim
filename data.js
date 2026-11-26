@@ -16,20 +16,20 @@ const CONFIG = {
 //  - photo  : optionnel. Mets une photo dans le dépôt (ex: "photos/amine.jpg")
 //             et écris son chemin ici. Laisse "" pour afficher un maillot.
 const MEILLEUR_JOUEUR = {
-  nom: "Oussema",
-  numero: 10,
+  nom: "Hazem",
+  numero: 9,
   poste: "Attaquant",
   equipe: "Gagnante",
  // arrêt: 15,
 //  passes: 4,
-  note: 7.5,
+  note: 8.5,
  // phrase: "Quatre passes décisives et 5 buts : il a porté l'équipe toute la semaine.",
-  photo: "oussema.jpg"
+  photo: "hazem.png"
 };
 
 // ?? Le prochain match (format date : AAAA-MM-JJTHH:MM)
 const MATCH = {
-  date: "2026-11-25T20:30",
+  date: "2026-12-02T20:30",
   lieu: "Terrain du Chatt mariem",
   adresse: "À côté de la mosquée / terrain en gazon artificiel ",
   adversaire: "Équipe A vs Équipe B",
@@ -38,33 +38,35 @@ const MATCH = {
 
 // ? Joueurs convoqués (numero = numéro de maillot, facultatif)
 const CONVOQUES = [
-  { nom: "Mourad",   numero: 1,  poste: "Gardien",   equipe: "7" },
-    { nom: "Ben Mostfa",   numero: 12,  poste: "Gardien",   equipe: "7.4" },
-  { nom: "Michliya",   poste: "Défenseur", equipe: "4.5" },
-    { nom: "Bilel",  poste: "Défenseur", equipe: "6.5" },
-  { nom: "Atef",   poste: "Défenseur",    equipe: "6.5" },
+  { nom: "Mourad",   numero: 1,  poste: "Gardien",   equipe: "6.5" },
+    { nom: "Walid",   numero: 12,  poste: "Gardien",   equipe: "6" },
+  { nom: "Michliya",   poste: "Défenseur", equipe: "5.5" },
+    { nom: "Bilel",  poste: "Défenseur", equipe: "7" },
+  { nom: "Atef",   poste: "Défenseur",    equipe: "6" },
   { nom: "Majdi",     poste: "Défenseur", equipe: "6" },
-   { nom: "Jawher",     poste: "Défenseur", equipe: "5.5" },
-  { nom: "Ali",  poste: "Défenseur",   equipe: "6" },
- // { nom: "Asfour",     poste: "Défenseur", equipe: "6" },
-  { nom: "Rami",    poste: "Milieu",    equipe: "6.5" },
+   { nom: "Jawher",     poste: "Défenseur", equipe: "6.5" },
+  { nom: "Ali",  poste: "Défenseur",   equipe: "6.5" },
+  { nom: "Wajdi",     poste: "Défenseur", equipe: "6" },
+  { nom: "Rami",    poste: "Milieu",    equipe: "6" },
   { nom: "Wassim",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Safwen",    poste: "Milieu", equipe: "6.2" },
+  { nom: "Amine",    poste: "Milieu", equipe: "6.6" },
   
-   { nom: "Sofien",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Badis", poste: "Milieu",   equipe: "7" },
-  { nom: "Haroun",    poste: "Attaquant", equipe: "6.6" },
+   { nom: "Ghzaiel",    poste: "Milieu",    equipe: "6.5" },
+  { nom: "Badis", poste: "Milieu",   equipe: "NC" },
+ // { nom: "Haroun",    poste: "Attaquant", equipe: "6.6" },
   { nom: "Sedki",    poste: "Milieu",    equipe: "6.6" },
-   { nom: "Hazem",    poste: "Attaquant",    equipe: "6.4" },
-    { nom: "Oussema",    poste: "Attaquant", equipe: "7.5" },
-     { nom: "Derdouri",    poste: "Attaquant",    equipe: "6.5" },
+   { nom: "Hazem",    poste: "Attaquant",    equipe: "8.5" },
+    { nom: "Oussema",    poste: "Attaquant", equipe: "7" },
+     { nom: "Houssem",    poste: "Attaquant",    equipe: "NC" },
 //  { nom: "Oussama",  poste: "Attaquant", equipe: "6.5" }
 ];
 
 // ? Joueurs absents
 const ABSENTS = [
   { nom: "Nsayer", raison: "Blessé " },
-  
+  { nom: "Haroun", raison: "Blessé " },
+  { nom: "Safwen", raison: "Blessé " },
+   { nom: "Derdouri", raison: "Y7awes " },
   { nom: "Kawa",  raison: "Mkarez min badis" }
 ];
 
