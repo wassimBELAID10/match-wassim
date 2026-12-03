@@ -17,19 +17,19 @@ const CONFIG = {
 //             et écris son chemin ici. Laisse "" pour afficher un maillot.
 const MEILLEUR_JOUEUR = {
   nom: "Hazem",
-  numero: 9,
-  poste: "Attaquant",
-  equipe: "Gagnante",
- // arrêt: 15,
+  numero: 12,
+  poste: "Gardien",
+//  equipe: "Gagnante",
+  arrêt: 15,
 //  passes: 4,
-  note: 8.5,
+  note: 7.5,
  // phrase: "Quatre passes décisives et 5 buts : il a porté l'équipe toute la semaine.",
-  photo: "hazem.png"
+  photo: "walid.png"
 };
 
 // ?? Le prochain match (format date : AAAA-MM-JJTHH:MM)
 const MATCH = {
-  date: "2026-12-02T20:30",
+  date: "2026-12-11T19:30",
   lieu: "Terrain du Chatt mariem",
   adresse: "À côté de la mosquée / terrain en gazon artificiel ",
   adversaire: "Équipe A vs Équipe B",
@@ -38,26 +38,26 @@ const MATCH = {
 
 // ? Joueurs convoqués (numero = numéro de maillot, facultatif)
 const CONVOQUES = [
-  { nom: "Mourad",   numero: 1,  poste: "Gardien",   equipe: "6.5" },
-    { nom: "Walid",   numero: 12,  poste: "Gardien",   equipe: "6" },
-  { nom: "Michliya",   poste: "Défenseur", equipe: "5.5" },
-    { nom: "Bilel",  poste: "Défenseur", equipe: "7" },
-  { nom: "Atef",   poste: "Défenseur",    equipe: "6" },
-  { nom: "Majdi",     poste: "Défenseur", equipe: "6" },
-   { nom: "Jawher",     poste: "Défenseur", equipe: "6.5" },
+  { nom: "Mourad",   numero: 1,  poste: "Gardien",   equipe: "7" },
+    { nom: "Walid",   numero: 12,  poste: "Gardien",   equipe: "7.5" },
+  { nom: "Michliya",   poste: "Défenseur", equipe: "6" },
+    { nom: "Bilel",  poste: "Défenseur", equipe: "5.5" },
+  { nom: "Atef",   poste: "Défenseur",    equipe: "6.5" },
+  { nom: "Majdi",     poste: "Défenseur", equipe: "6.5" },
+   { nom: "Bachkouta",     poste: "Défenseur", equipe: "7" },
   { nom: "Ali",  poste: "Défenseur",   equipe: "6.5" },
   { nom: "Wajdi",     poste: "Défenseur", equipe: "6" },
-  { nom: "Rami",    poste: "Milieu",    equipe: "6" },
+  { nom: "Rami",    poste: "Milieu",    equipe: "6.5" },
   { nom: "Wassim",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Amine",    poste: "Milieu", equipe: "6.6" },
+  { nom: "Amine",    poste: "Milieu", equipe: "6.5" },
   
-   { nom: "Ghzaiel",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Badis", poste: "Milieu",   equipe: "NC" },
+   { nom: "Sofien blam",    poste: "Milieu",    equipe: "6" },
+  { nom: "Sofiene ghzaiel", poste: "Milieu",   equipe: "7" },
  // { nom: "Haroun",    poste: "Attaquant", equipe: "6.6" },
-  { nom: "Sedki",    poste: "Milieu",    equipe: "6.6" },
-   { nom: "Hazem",    poste: "Attaquant",    equipe: "8.5" },
-    { nom: "Oussema",    poste: "Attaquant", equipe: "7" },
-     { nom: "Houssem",    poste: "Attaquant",    equipe: "NC" },
+  { nom: "Sedki",    poste: "Milieu",    equipe: "6.8" },
+   { nom: "Dhiya",    poste: "Milieu",    equipe: "6.5" },
+    { nom: "Oussema",    poste: "Attaquant", equipe: "6.5" },
+     { nom: "Derdouri",    poste: "Attaquant",    equipe: "6.5" },
 //  { nom: "Oussama",  poste: "Attaquant", equipe: "6.5" }
 ];
 
@@ -72,9 +72,8 @@ const ABSENTS = [
 
 // ???? Mur des bêtises (carton : "jaune" ou "rouge")
 const BETISES = [
-  { nom: "Jawher",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-11-04"  },
+  { nom: "Jawher",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-12-02"  },
     { nom: "Wajdi",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-11-18"  },
   { nom: "Asfour",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-11-18"  },
-
-//  { nom: "Haroun",   faute: "Yakfer",                carton: "rouge", date: "2026-10-28" }
+ { nom: "Bilel",   faute: "Yakfer",                carton: "rouge", date: "2026-12-02" }
 ];
