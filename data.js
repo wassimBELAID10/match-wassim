@@ -46,10 +46,10 @@ const CONVOQUES = [
   { nom: "Majdi",     poste: "Défenseur", equipe: "6.5" },
    { nom: "Bachkouta",     poste: "Défenseur", equipe: "7" },
   { nom: "Ali",  poste: "Défenseur",   equipe: "6.5" },
-  { nom: "Wajdi",     poste: "Défenseur", equipe: "6" },
+  { nom: "Amine Abid",     poste: "Défenseur", equipe: "6" },
   { nom: "Rami",    poste: "Milieu",    equipe: "6.5" },
   { nom: "Wassim",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Amine",    poste: "Milieu", equipe: "6.5" },
+  { nom: "Amine Sassi",    poste: "Milieu", equipe: "6.5" },
   
    { nom: "Sofien blam",    poste: "Milieu",    equipe: "6" },
   { nom: "Sofiene ghzaiel", poste: "Milieu",   equipe: "7" },
