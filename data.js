@@ -29,7 +29,7 @@ const MEILLEUR_JOUEUR = {
 
 // ?? Le prochain match (format date : AAAA-MM-JJTHH:MM)
 const MATCH = {
-  date: "2026-12-11T19:30",
+  date: "2026-12-11T19:00",
   lieu: "Terrain du Chatt mariem",
   adresse: "À côté de la mosquée / terrain en gazon artificiel ",
   adversaire: "Équipe A vs Équipe B",
