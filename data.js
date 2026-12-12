@@ -26,6 +26,11 @@ const MEILLEUR_JOUEUR = {
  // phrase: "Quatre passes décisives et 5 buts : il a porté l'équipe toute la semaine.",
   photo: "walid.png"
 };
+// Wallet (caisse de l'équipe) : change le montant ici
+const WALLET = {
+  montant: 14,          // en dinars
+  note: "Caisse commune" // facultatif, laisse "" pour ne rien afficher
+};
 
 // ?? Le prochain match (format date : AAAA-MM-JJTHH:MM)
 const MATCH = {
