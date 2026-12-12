@@ -197,6 +197,17 @@
   .pc small{color:var(--muted)}
   .pc-team{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--tc);border:1.5px solid var(--tc);border-radius:6px;padding:0 7px}
 
+  /* --- Couleurs des notes (du moins bon au meilleur) --- */
+  .n1{--tc:#be123c;--tt:#fff}     /* 6 et moins : rouge carmin */
+  .n2{--tc:#ea580c;--tt:#1f0a00}  /* 6.1 - 6.4 : orange brûlé */
+  .n3{--tc:#0d9488;--tt:#00100e}  /* 6.5 - 6.9 : turquoise */
+  .n4{--tc:#15803d;--tt:#fff}     /* 7 - 7.4 : vert émeraude */
+  .n5{--tc:#7c3aed;--tt:#fff}     /* 7.5 - 7.9 : violet */
+  .n6{--tc:#d4a017;--tt:#231800}  /* 8 - 10 : or */
+  .n6 .pc-team.note,.spot-stats b.note.n6{background:linear-gradient(135deg,#ffe58a,#d4a017)!important}
+  .pc .pc-team.note{background:var(--tc);border-color:var(--tc);color:var(--tt);min-width:3.2em;text-align:center;font-size:.9rem;padding:2px 8px}
+  .spot-stats b.note{display:inline-block;background:var(--tc);color:var(--tt);border:2px solid #fff;border-radius:12px;padding:4px 14px;margin-bottom:4px}
+
   .ab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(128,128,128,.08) 10px 20px)}
   .ab .i{color:var(--red)}
   .ab b{display:block;line-height:1.2}
@@ -469,6 +480,10 @@ function start(){
   $("tTeam").textContent = CONFIG.nomEquipe + " · prochain match";
   $("form").action = CONFIG.formspree;
 
+  /* ---------- Couleur selon la note ---------- */
+  const lireNote = v => (v==null || String(v).trim()==="") ? NaN : Number(String(v).replace(",","."));
+  const classeNote = n => n<=6 ? "n1" : n<6.5 ? "n2" : n<7 ? "n3" : n<7.5 ? "n4" : n<8 ? "n5" : "n6";
+
   /* ---------- Joueur de la semaine ---------- */
   const star = (typeof MEILLEUR_JOUEUR !== "undefined") ? MEILLEUR_JOUEUR : null;
   if(star && star.nom){
@@ -482,7 +497,7 @@ function start(){
     const stats = $("spStats");
     [[star.buts,"buts",0],[star.passes,"passes décisives",0],[star.note,"note sur 10",1]].forEach(([v,l,dec])=>{
       if(v==null || v==="") return;
-      const li = el("li"); li.appendChild(el("b",null, dec ? fmt1(v) : String(v))); li.appendChild(el("small",null,l)); stats.appendChild(li);
+      const li = el("li"); li.appendChild(el("b", dec ? "note " + classeNote(lireNote(v)) : null, dec ? fmt1(v) : String(v))); li.appendChild(el("small",null,l)); stats.appendChild(li);
     });
 
     const fig = $("spFigure");
@@ -574,10 +589,13 @@ function start(){
       (!terme || (p.nom||"").toLowerCase().includes(terme) || (p.poste||"").toLowerCase().includes(terme)));
     if(!list.length){ g.appendChild(el("div","empty","Aucun joueur trouvé. Essaie un autre nom ou change d'équipe.")); return; }
     list.forEach(p=>{
-      const c = el("div","pc" + (p.equipe ? " " + p.equipe : ""));
+      const note = lireNote(p.note != null ? p.note : p.equipe);
+      const aNote = !isNaN(note);
+      const c = el("div","pc" + (aNote ? " " + classeNote(note) : p.equipe ? " " + p.equipe : ""));
       c.appendChild(el("div","pc-num", p.numero != null ? p.numero : (p.nom||"?").charAt(0).toUpperCase()));
       const t = el("div"); t.appendChild(el("b",null,p.nom)); t.appendChild(el("small",null,p.poste||"")); c.appendChild(t);
-      if(p.equipe) c.appendChild(el("span","pc-team",p.equipe));
+      if(aNote) c.appendChild(el("span","pc-team note",fmt1(note)));
+      else if(p.equipe) c.appendChild(el("span","pc-team",p.equipe));
       g.appendChild(c);
     });
   }
