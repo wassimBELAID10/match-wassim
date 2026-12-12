@@ -68,7 +68,7 @@ const ABSENTS = [
   { nom: "Nsayer", raison: "Blessé " },
   { nom: "Haroun", raison: "Blessé " },
   { nom: "Safwen", raison: "Blessé " },
-   { nom: "Derdouri", raison: "Y7awes " },
+//   { nom: "Derdouri", raison: "Y7awes " },
   { nom: "Kawa",  raison: "Mkarez min badis" }
 ];
 
@@ -77,5 +77,5 @@ const BETISES = [
   { nom: "Jawher",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-12-02"  },
     { nom: "Wajdi",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-11-18"  },
   { nom: "Asfour",   faute: "Jbed bina nhar el match", carton: "jaune", date: "2026-11-18"  },
- { nom: "Bilel",   faute: "Yakfer",                carton: "rouge", date: "2026-12-02" }
+// { nom: "Bilel",   faute: "Yakfer",                carton: "rouge", date: "2026-12-02" }
 ];
