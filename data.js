@@ -29,7 +29,7 @@ const MEILLEUR_JOUEUR = {
 
 // ?? Le prochain match (format date : AAAA-MM-JJTHH:MM)
 const MATCH = {
-  date: "2026-12-11T19:00",
+  date: "2026-12-18T19:00",
   lieu: "Terrain du Chatt mariem",
   adresse: "À côté de la mosquée / terrain en gazon artificiel ",
   adversaire: "Équipe A vs Équipe B",
@@ -41,23 +41,25 @@ const CONVOQUES = [
   { nom: "Mourad",   numero: 1,  poste: "Gardien",   equipe: "7" },
     { nom: "Walid",   numero: 12,  poste: "Gardien",   equipe: "7.5" },
   { nom: "Michliya",   poste: "Défenseur", equipe: "6" },
-    { nom: "Bilel",  poste: "Défenseur", equipe: "5.5" },
+    { nom: "Bilel",  poste: "Défenseur", equipe: "6.7" },
+   { nom: "Wajdi",  poste: "Défenseur", equipe: "6.5" },
   { nom: "Atef",   poste: "Défenseur",    equipe: "6.5" },
   { nom: "Majdi",     poste: "Défenseur", equipe: "6.5" },
    { nom: "Bachkouta",     poste: "Défenseur", equipe: "7" },
   { nom: "Ali",  poste: "Défenseur",   equipe: "6.5" },
-  { nom: "Amine Abid",     poste: "Défenseur", equipe: "6" },
-  { nom: "Rami",    poste: "Milieu",    equipe: "6.5" },
+  { nom: "Amine Abid",     poste: "Défenseur", equipe: "6.5" },
+  { nom: "Badis",    poste: "Milieu",    equipe: "6.5" },
   { nom: "Wassim",    poste: "Milieu",    equipe: "6.5" },
-  { nom: "Amine Sassi",    poste: "Milieu", equipe: "6.5" },
+//  { nom: "Amine Sassi",    poste: "Milieu", equipe: "6.5" },
   
-   { nom: "Sofien blam",    poste: "Milieu",    equipe: "6" },
-  { nom: "Sofiene ghzaiel", poste: "Milieu",   equipe: "7" },
- // { nom: "Haroun",    poste: "Attaquant", equipe: "6.6" },
+   { nom: "Ghzaiel",    poste: "Milieu",    equipe: "6" },
+  { nom: "Sofiene ghzaiel", poste: "Milieu",   equipe: "7.4" },
+ { nom: "Hazem",    poste: "Attaquant", equipe: "7.3" },
   { nom: "Sedki",    poste: "Milieu",    equipe: "6.8" },
    { nom: "Dhiya",    poste: "Milieu",    equipe: "6.5" },
-    { nom: "Oussema",    poste: "Attaquant", equipe: "6.5" },
+    { nom: "Oussema ch",    poste: "Attaquant", equipe: "6.5" },
      { nom: "Derdouri",    poste: "Attaquant",    equipe: "6.5" },
+    { nom: "Jamel",    poste: "Attaquant",    equipe: "7.4" },
 //  { nom: "Oussama",  poste: "Attaquant", equipe: "6.5" }
 ];
 
