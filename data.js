@@ -22,7 +22,7 @@ const MEILLEUR_JOUEUR = {
 //  equipe: "Gagnante",
  // arrêt: 15,
 //  passes: 4,
-  note: 7.5,
+  note: 7.6,
  // phrase: "Quatre passes décisives et 5 buts : il a porté l'équipe toute la semaine.",
   photo: "badis.png"
 };
@@ -49,11 +49,11 @@ const CONVOQUES = [
     { nom: "Bilel",  poste: "Défenseur", equipe: "6.5" },
    { nom: "Wajdi",  poste: "Défenseur", equipe: "6.5" },
   { nom: "Atef",   poste: "Défenseur",    equipe: "6.8" },
-  { nom: "Majdi",     poste: "Défenseur", equipe: "7" },
+  { nom: "Majdi",     poste: "Défenseur", equipe: "7.1" },
    { nom: "Bachkouta",     poste: "Défenseur", equipe: "6.8" },
   { nom: "Ali",  poste: "Défenseur",   equipe: "6.5" },
   { nom: "Amine Abid",     poste: "Défenseur", equipe: "6.5" },
-  { nom: "Badis",    poste: "Milieu",    equipe: "7.5" },
+  { nom: "Badis",    poste: "Milieu",    equipe: "7.6" },
   { nom: "Wassim",    poste: "Milieu",    equipe: "6.5" },
 //  { nom: "Amine Sassi",    poste: "Milieu", equipe: "6.5" },
   
