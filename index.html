@@ -198,13 +198,14 @@
   .pc-team{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--tc);border:1.5px solid var(--tc);border-radius:6px;padding:0 7px}
 
   /* --- Couleurs des notes (du moins bon au meilleur) --- */
-  .n1{--tc:#be123c;--tt:#fff}     /* 6 et moins : rouge carmin */
-  .n2{--tc:#ea580c;--tt:#1f0a00}  /* 6.1 - 6.4 : orange brûlé */
-  .n3{--tc:#0d9488;--tt:#00100e}  /* 6.5 - 6.9 : turquoise */
-  .n4{--tc:#15803d;--tt:#fff}     /* 7 - 7.4 : vert émeraude */
-  .n5{--tc:#7c3aed;--tt:#fff}     /* 7.5 - 7.9 : violet */
-  .n6{--tc:#d4a017;--tt:#231800}  /* 8 - 10 : or */
-  .n6 .pc-team.note,.spot-stats b.note.n6{background:linear-gradient(135deg,#ffe58a,#d4a017)!important}
+  .n1{--tc:#dc1523;--tt:#fff}     /* 5.5 et moins : rouge */
+  .n2{--tc:#f26a0f;--tt:#fff}     /* 5.6 - 6.4 : orange */
+  .n3{--tc:#f6a609;--tt:#1f1400}  /* 6.5 - 6.9 : ambre */
+  .n4{--tc:#7cc40a;--tt:#0f1c00}  /* 7 - 7.4 : vert clair */
+  .n5{--tc:#178a2c;--tt:#fff}     /* 7.5 - 7.9 : vert foncé */
+  .n6{--tc:#1f4fff;--tt:#fff}     /* 8 - 8.9 : bleu */
+  .n7{--tc:#d4a017;--tt:#231800}  /* 9 - 10 : or */
+  .n7 .pc-team.note,.spot-stats b.note.n7{background:linear-gradient(135deg,#ffe58a,#d4a017)!important}
   .pc .pc-team.note{background:var(--tc);border-color:var(--tc);color:var(--tt);min-width:3.2em;text-align:center;font-size:.9rem;padding:2px 8px}
   .spot-stats b.note{display:inline-block;background:var(--tc);color:var(--tt);border:2px solid #fff;border-radius:12px;padding:4px 14px;margin-bottom:4px}
 
@@ -482,7 +483,7 @@ function start(){
 
   /* ---------- Couleur selon la note ---------- */
   const lireNote = v => (v==null || String(v).trim()==="") ? NaN : Number(String(v).replace(",","."));
-  const classeNote = n => n<=6 ? "n1" : n<6.5 ? "n2" : n<7 ? "n3" : n<7.5 ? "n4" : n<8 ? "n5" : "n6";
+  const classeNote = n => n<=5.5 ? "n1" : n<6.5 ? "n2" : n<7 ? "n3" : n<7.5 ? "n4" : n<8 ? "n5" : n<9 ? "n6" : "n7";
 
   /* ---------- Joueur de la semaine ---------- */
   const star = (typeof MEILLEUR_JOUEUR !== "undefined") ? MEILLEUR_JOUEUR : null;
