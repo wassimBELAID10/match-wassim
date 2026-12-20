@@ -209,6 +209,29 @@
   .pc .pc-team.note{background:var(--tc);border-color:var(--tc);color:var(--tt);min-width:3.2em;text-align:center;font-size:.9rem;padding:2px 8px}
   .spot-stats b.note{display:inline-block;background:var(--tc);color:var(--tt);border:2px solid #fff;border-radius:12px;padding:4px 14px;margin-bottom:4px}
 
+  /* --- Podium 3D --- */
+  .top3{margin-top:18px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 16px 26px}
+  .top3[hidden]{display:none}
+  .top3 h2{font-size:1.4rem;margin-bottom:14px;text-align:center}
+  .podium{display:flex;justify-content:center;align-items:flex-end;gap:0;max-width:640px;margin:0 auto;padding-top:6px}
+  .pl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;--top:#ccc;--num:#c9ced8}
+  .pl-1{--top:#ffd23f;--num:#f2b90f;z-index:2}
+  .pl-2{--top:#e4e7ee;--num:#c9ced8}
+  .pl-3{--top:#e8a263;--num:#cd7f32}
+  .pl-name{font-weight:800;font-size:1rem;line-height:1.2;overflow-wrap:anywhere;padding:0 4px}
+  .pl-1 .pl-name{font-size:1.2rem}
+  .pl-note{display:inline-block;font-weight:800;padding:1px 12px;border-radius:8px;background:var(--tc);color:var(--tt);margin:6px 0 20px}
+  .pl-note.n7{background:linear-gradient(135deg,#ffe58a,#d4a017)}
+  .cyl{position:relative;width:100%;display:grid;place-items:center;
+    background:linear-gradient(90deg,#050505 0%,#3b3b3b 22%,#161616 50%,#050505 80%,#222 100%);
+    border-radius:0 0 50% 50%/0 0 16px 16px;box-shadow:0 14px 18px -8px rgba(0,0,0,.45)}
+  .cyl::before{content:"";position:absolute;left:0;right:0;top:-16px;height:32px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%,#fff6 0,transparent 60%),var(--top);box-shadow:inset 0 -3px 5px rgba(0,0,0,.25)}
+  .pl-1 .cyl{height:170px}.pl-2 .cyl{height:120px}.pl-3 .cyl{height:90px}
+  .cyl b{position:relative;font-family:var(--display);font-weight:400;font-size:3.2rem;line-height:1;color:var(--num);margin-top:14px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .pl-1 .cyl b{font-size:3.8rem}
+  .laurel{position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-44%);fill:#e0a912;pointer-events:none}
+
   .ab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(128,128,128,.08) 10px 20px)}
   .ab .i{color:var(--red)}
   .ab b{display:block;line-height:1.2}
@@ -360,6 +383,12 @@
           <div id="spFigure"></div>
         </div>
       </article>
+
+      <!-- TOP 3 DES NOTES -->
+      <div class="top3" id="podium" hidden>
+        <h2>Podium</h2>
+        <div class="podium" id="podiumBox"></div>
+      </div>
 
       <!-- TICKET DU MATCH -->
       <div class="ticket">
@@ -580,6 +609,40 @@ function start(){
     $("sWallet").textContent = "Wallet : " + solde;
     $("sWalletBox").hidden = false;
   }
+
+  /* ---------- Podium (calculé depuis les notes) ---------- */
+  (function(){
+    const notes = CONVOQUES.map(p=>({p, n:lireNote(p.note != null ? p.note : p.equipe)})).filter(x=>!isNaN(x.n)).sort((a,b)=>b.n-a.n);
+    const top = notes.slice(0,3); top.forEach((x,i)=>{ x.r = i+1; });
+    if(!top.length) return;
+    $("podium").hidden = false;
+    const box = $("podiumBox");
+    const feuilles = () => {
+      const g = document.createElementNS(NS,"svg"); g.setAttribute("viewBox","0 0 80 80"); g.setAttribute("class","laurel"); g.setAttribute("aria-hidden","true");
+      for(let i=0;i<9;i++){
+        const f = (22 + i*(135/8)) * Math.PI/180;
+        [1,-1].forEach(side=>{
+          const ang = Math.PI/2 + side*f;
+          const x = 40 + 31*Math.cos(ang), y = 42 + 31*Math.sin(ang);
+          const e = document.createElementNS(NS,"ellipse");
+          e.setAttribute("cx",x.toFixed(1)); e.setAttribute("cy",y.toFixed(1)); e.setAttribute("rx","3"); e.setAttribute("ry","6.5");
+          e.setAttribute("transform","rotate("+(ang*180/Math.PI+ (side>0?0:0))+" "+x.toFixed(1)+" "+y.toFixed(1)+")");
+          g.appendChild(e);
+        });
+      }
+      return g;
+    };
+    [2,1,3].forEach(r=>{
+      const x = top.find(t=>t.r===r); if(!x) return;
+      const c = el("div","pl pl-"+r);
+      c.appendChild(el("div","pl-name",x.p.nom));
+      c.appendChild(el("span","pl-note "+classeNote(x.n),fmt1(x.n)));
+      const cy = el("div","cyl");
+      if(r===1) cy.appendChild(feuilles());
+      cy.appendChild(el("b",null,String(r)));
+      c.appendChild(cy); box.appendChild(c);
+    });
+  })();
 
   /* ---------- Convoqués ---------- */
   let filtre = "all", terme = "";
