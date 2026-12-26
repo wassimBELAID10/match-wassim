@@ -47,7 +47,7 @@ const CONVOQUES = [
     { nom: "Walid",   numero: 12,  poste: "Gardien",   equipe: "7" },
   { nom: "Michliya",   poste: "Défenseur", equipe: "6" },
     { nom: "Bilel",  poste: "Défenseur", equipe: "6.5" },
-   { nom: "Wajdi",  poste: "Défenseur", equipe: "6.5" },
+   { nom: "Jawher",  poste: "Défenseur", equipe: "6.5" },
   { nom: "Atef",   poste: "Défenseur",    equipe: "6.5" },
   { nom: "Majdi",     poste: "Défenseur", equipe: "7.6" },
  //  { nom: "Jawher",     poste: "Défenseur", equipe: "6.5" },
